@@ -18,37 +18,38 @@
 ##########################################################################
 
 # PYTHON IMPORTS
-from backports.lzma import open as lzmaopen
-from os import mkdir, symlink, remove, listdir, readlink
-from os.path import join, exists, islink, basename
-from gzip import open as gzipopen
-from time import gmtime, time, localtime, mktime, strftime
 from datetime import datetime, timezone
-import xml.etree.ElementTree as etree
+from gzip import open as gzipopen
+from os import listdir, mkdir, readlink, remove, symlink
+from os.path import basename, exists, islink, join
 from shutil import rmtree
-from socket import gethostname, getfqdn
-from twisted.internet.threads import deferToThread
-from twisted.internet.reactor import listenTCP, run
+from socket import getfqdn, gethostname
+from time import gmtime, localtime, mktime, strftime, time
+import xml.etree.ElementTree as etree
+from xml.etree.ElementTree import parse, tostring
+from backports.lzma import open as lzmaopen
 from twisted.web import http, static
+from twisted.internet.reactor import listenTCP, run
+from twisted.internet.threads import deferToThread
 from twisted.web.resource import Resource
 from twisted.web.server import Site
-from xml.etree.ElementTree import tostring, parse
 
 # ENIGMA IMPORTS
-from enigma import getDesktop, eTimer, eEPGCache, eServiceCenter, eServiceReference
-from Components.ConfigList import ConfigListScreen
+from enigma import eEPGCache, eServiceCenter, eServiceReference, eTimer, getDesktop
+
+from ServiceReference import ServiceReference
 from Components.ActionMap import ActionMap
-from Components.config import config, ConfigText, ConfigYesNo, ConfigInteger, ConfigSelection, ConfigSubsection, getConfigListEntry, ConfigIP, ConfigSubList, ConfigClock
+from Components.config import ConfigClock, ConfigIP, ConfigInteger, ConfigSelection, ConfigSubList, ConfigSubsection, ConfigText, ConfigYesNo, config, getConfigListEntry
+from Components.ConfigList import ConfigListScreen
 from Components.Network import iNetwork
 from Components.Pixmap import Pixmap
 from Components.Renderer.Picon import getPiconName
 from Components.Sources.StaticText import StaticText
-from Screens.InfoBar import InfoBar
 from Plugins.Plugin import PluginDescriptor
+from Screens.InfoBar import InfoBar
 from Screens.MessageBox import MessageBox
-from ServiceReference import ServiceReference
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_SYSETC, SCOPE_PLUGINS
+from Tools.Directories import SCOPE_PLUGINS, SCOPE_SYSETC, resolveFilename
 
 # PLUGIN IMPORTS
 from . import _  # for localized messages
@@ -141,8 +142,14 @@ for x in range(bouquet_length):
 
 
 def cprint(text):
-	with open("/tmp/epgexport.log", "a") as f:
-		f.write("%s: %s\n" % (strftime("%x %X", gmtime()), text))
+	try:
+		with open("/tmp/epgexport.log", "a") as logFile:
+			if logFile.tell() >= 1024 * 1024:
+				logFile.seek(0)
+				logFile.truncate()
+			logFile.write(f"{strftime('%x %X', gmtime())}: {text}\n")
+	except OSError:
+		pass  # Diagnostic logging must not interrupt the export or its timer.
 
 
 def checkLastUpdate():
@@ -290,7 +297,10 @@ class EPGExportAutoStartTimer:  # class for Autostart of EPG Export
 		wake = self.getWakeTime()
 		atLeast = 0
 		if wake - now < 60:  # If we're close enough, we're okay...
-			self.autoEPGExport()
+			try:
+				self.autoEPGExport()
+			except OSError as error:
+				print(f"[EPGExport] Automatic export failed: {error}")
 			atLeast = 60
 		self.update(atLeast)  # restart timer for next day...
 
