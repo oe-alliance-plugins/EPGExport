@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-19 16:35+0200\n"
+"POT-Creation-Date: 2026-12-30 19:45+0100\n"
 "PO-Revision-Date: 2023-11-25 14:40+0100\n"
 "Last-Translator: Mr.Servo <mrservo via GitHub.com>\n"
 "Language-Team: \n"
@@ -17,262 +17,206 @@ msgstr ""
 "Generated-By: pygettext.py 1.5\n"
 "X-Generator: Poedit 3.4.1\n"
 
-#: ../plugin.py:390
 #, python-format
-msgid "%s - ver. %s"
-msgstr "%s - ver. %s"
+msgid "%d channels with %d programs were exported."
+msgstr "%d Kanäle mit %d Sendungen wurden exportiert."
 
-#: ../plugin.py:545 ../plugin.py:1046
-#, python-format
-msgid ""
-"%s plugin ver. %s\n"
-"\n"
-"(c) gutemine 2019\n"
-"\n"
-"Special Thanks to Rytec for the XMLTV Format !"
-msgstr ""
-"%s Plugin Ver. %s\n"
-"\n"
-"(c) gutemine 2019\n"
-"\n"
-"Spezielle Dank an Rytec für das XMLTV Format !"
+msgid "About EPG Export"
+msgstr "Über EPG Export"
 
-#: ../plugin.py:432 ../plugin.py:470
-msgid "..."
-msgstr "..."
+msgid "Address of the box with the export, for links to the picons and as a source for EPGImport on this box."
+msgstr "Adresse der Box mit dem Export, für Links zu den Picons und als Quelle für EPGImport auf dieser Box."
 
-#: ../plugin.py:982
-msgid "About"
-msgstr "Über"
+msgid "All/None"
+msgstr "Alle/Keine"
 
-#: ../plugin.py:1002
-msgid "Bouquet"
-msgstr "Bouquet"
+msgid "Also export streams from the bouquets, if the box has an EPG for them."
+msgstr "Auch Streams aus den Bouquets exportieren, wenn die Box ein EPG dafür hat."
 
-#: ../plugin.py:375
+msgid "Author"
+msgstr "Autor"
+
 msgid "Bouquets"
 msgstr "Bouquets"
 
-#: ../plugin.py:550
-msgid "Cache"
-msgstr "Cache"
-
-#: ../plugin.py:86 ../plugin.py:87 ../plugin.py:88 ../plugin.py:92
 msgid "Channel"
 msgstr "Kanal"
 
-#: ../plugin.py:404
 msgid "Channel ID"
 msgstr "Kanal-ID"
 
-#: ../plugin.py:595 ../plugin.py:876
-msgid "Channels"
-msgstr "Kanäle"
+msgid "Close"
+msgstr "Schließen"
 
-#: ../plugin.py:403
 msgid "Compression"
 msgstr "Komprimierung"
 
-#: ../plugin.py:432 ../plugin.py:470
-msgid "Configuration"
-msgstr "Konfiguration"
-
-#: ../plugin.py:93 ../plugin.py:601
 #, python-format
 msgid "Custom (%s)"
 msgstr "Benutzerdefiniert (%s)"
 
-#: ../plugin.py:595
-#, python-format
-msgid "Custom (xml %s %s...)"
-msgstr "Benutzerdefiniert (xml %s %s...)"
-
-#: ../plugin.py:396
 msgid "Destination directory"
 msgstr "Zielverzeichnis"
 
-#: ../plugin.py:876
-msgid "Details"
-msgstr "Details"
-
-#: ../plugin.py:550 ../plugin.py:608 ../plugin.py:876
-msgid "Download"
-msgstr "Herunterladen"
-
-#: ../plugin.py:374 ../plugin.py:488 ../plugin.py:527 ../plugin.py:532
-#: ../plugin.py:542 ../plugin.py:595
-msgid "Downloading"
-msgstr "Herunterladen"
-
-#: ../plugin.py:527 ../plugin.py:532 ../plugin.py:542 ../plugin.py:550
-#: ../plugin.py:608 ../plugin.py:876
-msgid "EPG"
-msgstr "EPG"
-
-#: ../plugin.py:397
 msgid "EPG Download (Days)"
 msgstr "EPG Download (Tage)"
 
-#: ../plugin.py:1002
+msgid "EPG Export settings"
+msgstr "EPG Export Einstellungen"
+
 msgid "EPG Selection"
 msgstr "EPG Auswahl"
 
-#: ../plugin.py:398
 msgid "EPG Update (Hours)"
 msgstr "EPG Update (Stunden)"
 
-#: ../plugin.py:413
-msgid "Enable 'twisted'-mode for WebInterface (recommended)"
-msgstr "Aktiviere den 'twisted'-Modus für das WebInterface (empfohlen)"
+msgid "Export"
+msgstr "Exportieren"
 
-#: ../plugin.py:410
-msgid "Enable Plugin's own WebInterface (GUI restart required)"
-msgstr "Plugin-eigenes WebInterface aktivieren (GUI-Neustart erforderlich)"
-
-#: ../plugin.py:542
-msgid "Execution finished!!"
-msgstr "Ausführung beendet!!"
-
-#: ../plugin.py:370 ../plugin.py:979
-msgid "Exit"
-msgstr "Beenden"
-
-#: ../plugin.py:354
 msgid "Export EPG as XML"
 msgstr "Exportiere EPG als XML"
 
-#: ../plugin.py:131
-msgid "Favorites"
-msgstr "Favoriten"
+msgid "Export IPTV channels"
+msgstr "IPTV-Kanäle exportieren"
 
-#: ../plugin.py:608
-msgid "Finished"
-msgstr "Beendet"
+msgid "Export the EPG now"
+msgstr "Das EPG jetzt exportieren"
 
-#: ../plugin.py:415
-msgid "HINT: >>> Test Plugin's own WebInterface with 'BoxIP:Port/LastUpdate.txt' <<<"
-msgstr "TIPP: >>> Teste das Plugin-eigene WebInterface mit 'BoxIP:Port/LastUpdate.txt' <<<"
+msgid "Export the EPG of the channels in this bouquet."
+msgstr "Das EPG der Kanäle in diesem Bouquet exportieren."
 
-#: ../plugin.py:484
+msgid "Folder for the XMLTV files. The link /etc/epgexport always points to it. Files in /tmp are gone after a restart."
+msgstr "Ordner für die XMLTV-Dateien. Der Link /etc/epgexport zeigt immer dorthin. Dateien in /tmp sind nach einem Neustart weg."
+
+msgid "Format of the files. The web interface offers all formats."
+msgstr "Format der Dateien. Die Weboberfläche bietet alle Formate an."
+
+msgid "Further development"
+msgstr "Weiterentwicklung"
+
 msgid "Hostname"
 msgstr "Hostname"
 
-#: ../plugin.py:96
+msgid "How many days ahead the EPG is exported."
+msgstr "Für wie viele Tage im Voraus das EPG exportiert wird."
+
+msgid "How many past days are exported as well, as far as the box still has them."
+msgstr "Wie viele vergangene Tage mit exportiert werden, soweit die Box sie noch hat."
+
+msgid "INFO"
+msgstr "INFO"
+
 msgid "IP Address"
-msgstr "IP Addresse"
+msgstr "IP-Adresse"
 
-#: ../plugin.py:876
-msgid "Info"
-msgstr "Info"
+msgid "IP address of the box with the export."
+msgstr "IP-Adresse der Box mit dem Export."
 
-#: ../plugin.py:399
 msgid "Keep outdated EPG (Days)"
 msgstr "Veraltetes EPG aufbewahren (Tage)"
 
-#: ../plugin.py:90 ../plugin.py:91
-msgid "Language"
-msgstr "Sprache"
+msgid "License"
+msgstr "Lizenz"
 
-#: ../plugin.py:470
-msgid "Leaving"
-msgstr "Verlassen"
+msgid "Name of the box with the export in the home network."
+msgstr "Name der Box mit dem Export im Heimnetz."
 
-#: ../plugin.py:86 ../plugin.py:87 ../plugin.py:88 ../plugin.py:96
-msgid "Name"
-msgstr "Name"
+msgid "Name of the channels in the files, as an example. File for your own names: /etc/enigma2/epgexport.custom.channels.xml"
+msgstr "Name der Kanäle in den Dateien, als Beispiel. Datei für eigene Namen: /etc/enigma2/epgexport.custom.channels.xml"
 
-#: ../plugin.py:92
+msgid "No channels found in the selected bouquets"
+msgstr "In den ausgewählten Bouquets wurden keine Kanäle gefunden"
+
 msgid "Number"
 msgstr "Nummer"
 
-#: ../plugin.py:405
-msgid "OpenWebIf Picon Location (XML-Source)"
-msgstr "OpenWebIf Picon Standort (XML-Quelle)"
+msgid "Offers the files in the home network without a password, for example for EPGImport, Plex or Kodi."
+msgstr "Bietet die Dateien im Heimnetz ohne Passwort an, zum Beispiel für EPGImport, Plex oder Kodi."
 
-#: ../plugin.py:400
+msgid "Port of the web interface, for example http://192.168.0.100:4444/."
+msgstr "Port der Weboberfläche, zum Beispiel http://192.168.0.100:4444/."
+
 msgid "Recurring EPG Download"
 msgstr "Wiederkehrender EPG Download"
 
-#: ../plugin.py:608
-msgid "Reload"
-msgstr "Neu laden"
+msgid "Repeat the export automatically while the box is running."
+msgstr "Den Export automatisch wiederholen, solange die Box läuft."
 
-#: ../plugin.py:550 ../plugin.py:981
-msgid "Reset"
-msgstr "Reset"
+msgid "Select all bouquets or none"
+msgstr "Alle Bouquets oder keines auswählen"
 
-#: ../plugin.py:371 ../plugin.py:980
-msgid "Save"
-msgstr "Speichern"
+msgid "Select at least one bouquet."
+msgstr "Bitte mindestens ein Bouquet auswählen."
 
-#: ../plugin.py:432
-msgid "Saving"
-msgstr "Speichern"
+msgid "Select the bouquets to export"
+msgstr "Bouquets für den Export auswählen"
 
-#: ../plugin.py:375
-msgid "Select"
-msgstr "Auswählen"
-
-#: ../plugin.py:96 ../plugin.py:482
-msgid "Server IP"
-msgstr "Server IP"
-
-#: ../plugin.py:407
 msgid "Server IP Address"
 msgstr "Server-IP-Adresse"
 
-#: ../plugin.py:409
 msgid "Server Name"
 msgstr "Server Name"
 
-#: ../plugin.py:412
 msgid "Server Port (4000-4999)"
 msgstr "Server Port (4000-4999)"
 
-#: ../plugin.py:402
-msgid "StartTime"
-msgstr "StartZeit"
+msgid "Source code"
+msgstr "Quellcode"
 
-#: ../plugin.py:106
+msgid "Source for EPGImport and picons"
+msgstr "Quelle für EPGImport und Picons"
+
+msgid "StartTime"
+msgstr "Startzeit"
+
+msgid "Thanks to"
+msgstr "Dank an"
+
+msgid "The storage device is not mounted"
+msgstr "Das Speichergerät ist nicht eingehängt"
+
+#, python-format
+msgid "The web interface cannot be started on port %d."
+msgstr "Die Weboberfläche kann auf Port %d nicht gestartet werden."
+
+msgid "Time of the first export, the others follow at the chosen interval."
+msgstr "Uhrzeit des ersten Exports, die weiteren folgen im gewählten Abstand."
+
+msgid "Up to this age the existing files are sent, after that they are exported again."
+msgstr "Bis zu diesem Alter werden vorhandene Dateien gesendet, danach wird neu exportiert."
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Version, authors and addresses"
+msgstr "Version, Autoren und Adressen"
+
+msgid "Web interface"
+msgstr "Weboberfläche"
+
 msgid "always"
 msgstr "immer"
 
-#: ../plugin.py:110
 msgid "daily"
 msgstr "täglich"
 
-#: ../plugin.py:96 ../plugin.py:110
 msgid "disabled"
 msgstr "deaktiviert"
 
-#: ../plugin.py:110
 msgid "every 12 hours"
 msgstr "alle 12 Stunden"
 
-#: ../plugin.py:110
 msgid "every 2 hours"
 msgstr "alle 2 Stunden"
 
-#: ../plugin.py:110
 msgid "every 6 hours"
 msgstr "alle 6 Stunden"
 
-#: ../plugin.py:110
 msgid "every hour"
-msgstr "alle Stunde"
+msgstr "jede Stunde"
 
-#: ../plugin.py:70
-msgid "gz"
-msgstr "gz"
-
-#: ../plugin.py:68 ../plugin.py:113
 msgid "none"
 msgstr "keine"
 
-#: ../plugin.py:601
 msgid "not found"
 msgstr "nicht gefunden"
-
-#: ../plugin.py:69
-msgid "xz"
-msgstr "xz"

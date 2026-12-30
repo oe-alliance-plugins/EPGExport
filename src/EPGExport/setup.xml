@@ -1,0 +1,28 @@
+<setupxml>
+	<setup key="EPGExport" title="EPG Export settings">
+		<item level="0" text="Destination directory" description="Folder for the XMLTV files. The link /etc/epgexport always points to it. Files in /tmp are gone after a restart.">config.plugins.epgexport.epgexport</item>
+		<item level="0" text="Compression" description="Format of the files. The web interface offers all formats.">config.plugins.epgexport.compression</item>
+		<item level="0" text="EPG Download (Days)" description="How many days ahead the EPG is exported.">config.plugins.epgexport.days</item>
+		<item level="0" text="Keep outdated EPG (Days)" description="How many past days are exported as well, as far as the box still has them.">config.plugins.epgexport.outdated</item>
+		<item level="0" text="Channel ID" description="Name of the channels in the files, as an example. File for your own names: /etc/enigma2/epgexport.custom.channels.xml">config.plugins.epgexport.channelid</item>
+		<item level="0" text="Export IPTV channels" description="Also export streams from the bouquets, if the box has an EPG for them.">config.plugins.epgexport.iptv</item>
+		<item level="0" text="Recurring EPG Download" description="Repeat the export automatically while the box is running.">config.plugins.epgexport.hours</item>
+		<if conditional="config.plugins.epgexport.hours.value != '0'">
+			<item level="0" text="StartTime" description="Time of the first export, the others follow at the chosen interval.">config.plugins.epgexport.wakeup</item>
+		</if>
+		<item level="0" text="Web interface" description="Offers the files in the home network without a password, for example for EPGImport, Plex or Kodi.">config.plugins.epgexport.webinterface</item>
+		<if conditional="config.plugins.epgexport.webinterface.value or config.plugins.epgexport.server.value != 'none'">
+			<item level="0" text="Server Port (4000-4999)" description="Port of the web interface, for example http://192.168.0.100:4444/.">config.plugins.epgexport.port</item>
+		</if>
+		<if conditional="config.plugins.epgexport.webinterface.value">
+			<item level="0" text="EPG Update (Hours)" description="Up to this age the existing files are sent, after that they are exported again.">config.plugins.epgexport.reload</item>
+		</if>
+		<item level="0" text="Source for EPGImport and picons" description="Address of the box with the export, for links to the picons and as a source for EPGImport on this box.">config.plugins.epgexport.server</item>
+		<if conditional="config.plugins.epgexport.server.value == 'ip'">
+			<item level="0" text="Server IP Address" description="IP address of the box with the export.">config.plugins.epgexport.ip</item>
+		</if>
+		<if conditional="config.plugins.epgexport.server.value == 'name'">
+			<item level="0" text="Server Name" description="Name of the box with the export in the home network.">config.plugins.epgexport.hostname</item>
+		</if>
+	</setup>
+</setupxml>
